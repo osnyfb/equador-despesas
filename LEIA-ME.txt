@@ -1,0 +1,41 @@
+EQUADOR 2027 - CONTROLE DE DESPESAS (PWA)
+
+O QUE É
+Aplicativo web instalável, feito para funcionar offline após ser publicado em HTTPS e aberto/carregado uma primeira vez no iPhone.
+
+ARQUIVOS
+- index.html: interface
+- app.js: lançamentos, cálculos e armazenamento local IndexedDB
+- sw.js: cache offline do aplicativo
+- manifest.webmanifest: configuração de instalação
+- icons/: ícones
+
+PUBLICAÇÃO GRATUITA (GitHub Pages)
+1. Crie uma conta gratuita em https://github.com/ (se ainda não tiver).
+2. Crie um repositório público, por exemplo: equador-despesas.
+3. Envie TODOS os arquivos e pastas deste pacote para a raiz do repositório.
+4. No repositório, abra Settings > Pages.
+5. Em Build and deployment, escolha Deploy from a branch; Branch: main; Folder: /(root); Save.
+6. Aguarde o endereço https://SEU-USUARIO.github.io/equador-despesas/ ficar disponível.
+7. No iPhone, abra esse endereço no Safari. Aguarde carregar completamente.
+8. Toque em Compartilhar > Adicionar à Tela de Início. Ative “Abrir como App” se essa opção aparecer e toque em Adicionar.
+9. Abra pelo novo ícone com internet pelo menos uma vez e aguarde o carregamento. Depois teste em modo avião.
+
+USO OFFLINE E SEGURANÇA
+- Lançamentos e configurações ficam no IndexedDB do próprio aplicativo/aparelho.
+- O app não envia dados a nenhum servidor; GitHub Pages hospeda somente os arquivos do programa.
+- Exportar JSON em Ajustes > Backup e recuperação. Guarde a cópia em Arquivos/iCloud Drive ou envie para si mesmo.
+- CSV exporta a lista de despesas para abrir em planilhas.
+- Não limpe os dados do site nem desinstale o app sem antes exportar o backup.
+- Recomenda-se exportar JSON ao fim de cada dia e antes de atualizações do app.
+
+REGRAS DE CÁLCULO
+- A cotação USD/BRL é manual e configurável.
+- IOF padrão de 3,5%, aplicado somente quando a opção “Aplicar IOF” estiver marcada em cada despesa.
+- Despesa em USD é convertida para BRL pela cotação configurada; despesa em BRL permanece em BRL.
+- A despesa (incluindo IOF quando marcado) é dividida igualmente entre os participantes selecionados.
+- O saldo de cada pessoa = total que pagou - sua parte nas despesas.
+- Saldo positivo significa a receber; negativo significa a pagar.
+
+IMPORTANTE
+Este é um primeiro pacote funcional. Faça o teste completo antes da viagem: criar, editar, apagar, fechar e reabrir, ativar modo avião, registrar despesa offline, reiniciar o iPhone e exportar/restaurar backup. Não dependa de uma única cópia dos dados.
