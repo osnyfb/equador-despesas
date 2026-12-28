@@ -26,7 +26,7 @@ main{max-width:760px;margin:0 auto;padding:18px 14px 24px}.page{display:none}.pa
 </style>
 </head>
 <body>
-<header><div class="headrow"><div><div class="brand">Equador 2027</div><div class="sub">Nossa história pelo mundo • despesas da viagem</div><div class="version">VERSÃO 2.1.0 • 28/12/2026</div></div><div class="net" id="net">● Online</div></div>
+<header><div class="headrow"><div><div class="brand">Equador 2027</div><div class="sub">Nossa história pelo mundo • despesas da viagem</div><div class="version">VERSÃO 2.1.1 • 28/12/2026</div></div><div class="net" id="net">● Online</div></div>
 <div class="stats"><div class="stat"><label>Total gasto</label><b id="totalUsd">US$ 0,00</b><small id="countExpenses">0 despesas</small></div><div class="stat"><label>Convertido</label><b id="totalBrl">R$ 0,00</b><small>Valor em reais</small></div><div class="stat"><label>Despesas</label><b id="count">0</b><small>Registradas</small></div><div class="stat"><label>Pessoas com saldo</label><b id="owing">0</b><small>Acertos pendentes</small></div></div>
 </header>
 <main>
@@ -63,7 +63,7 @@ main{max-width:760px;margin:0 auto;padding:18px 14px 24px}.page{display:none}.pa
  <div class="sectionhead"><h2 id="expenseHeading">Nova despesa</h2><button class="btn ghost sm" onclick="go('expenses')">Cancelar</button></div>
  <form class="card" id="expenseForm">
   <input type="hidden" id="eId">
-  <div class="field"><label>O que foi pago?</label><input id="eDesc" placeholder="Ex.: Hospedagem em Mindo" maxlength="90" required></div>
+  <div class="grid2"><div class="field"><label>Cidade</label><input id="eCity" placeholder="Ex.: Mindo" maxlength="50" required></div><div class="field"><label>O que foi pago?</label><input id="eDesc" placeholder="Ex.: Hospedagem" maxlength="90" required></div></div>
   <div class="grid2"><div class="field"><label>Data</label><input id="eDate" type="date" required></div><div class="field"><label>Categoria</label><select id="eCategory"><option>Hospedagem</option><option>Alimentação</option><option>Combustível</option><option>Transporte</option><option>Passeios</option><option>Compras</option><option>Pedágio</option><option>Outros</option></select></div></div>
   <div class="grid2"><div class="field"><label>Valor</label><input id="eAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div><div class="field"><label>Moeda</label><select id="eCurrency"><option value="USD">Dólar (US$)</option><option value="BRL">Real (R$)</option></select></div></div>
   <div class="field" id="rateWrap"><label>Cotação usada nesta despesa (R$/US$)</label><input id="eRate" type="number" min="0.0001" step="0.0001"></div>
@@ -76,7 +76,7 @@ main{max-width:760px;margin:0 auto;padding:18px 14px 24px}.page{display:none}.pa
   <button class="btn full" type="submit">Salvar despesa</button>
  </form>
 </section>
-<div class="versionfoot">Equador 2027 • v2.1.0 • Dados salvos neste aparelho</div>
+<div class="versionfoot">Equador 2027 • v2.1.1 • Dados salvos neste aparelho</div>
 </main>
 <nav class="nav"><button class="active" data-page="home" onclick="go('home')"><span class="ico">⌂</span>Início</button><button data-page="expenses" onclick="go('expenses')"><span class="ico">▤</span>Despesas</button><button data-page="receipts" onclick="go('receipts')"><span class="ico">↗</span>Receber</button><button data-page="people" onclick="go('people')"><span class="ico">♙</span>Pessoas</button></nav>
 <div id="toast" class="toast hidden"></div>
