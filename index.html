@@ -12,7 +12,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}header{backgroun
 .headrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:22px;font-weight:850;letter-spacing:-.5px}.sub{font-size:12px;color:#d7e5eb;margin-top:4px}.version{font-size:10px;color:#c5d9e2;font-weight:800;letter-spacing:.7px;margin-top:8px}
 .net{font-size:11px;border:1px solid #6d9aab;border-radius:20px;padding:7px 10px;white-space:nowrap}
 main{max-width:760px;margin:0 auto;padding:18px 14px 24px}.page{display:none}.page.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 15px;gap:10px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.card{background:var(--card);border:1px solid #edf0f2;border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff26;border-radius:14px;padding:12px}.stat label{display:block;color:#d5e5eb;font-size:11px}.stat b{display:block;color:white;font-size:20px;margin-top:5px}.stat small{color:#d5e5eb;font-size:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff26;border-radius:14px;padding:12px}.stat label{display:block;color:#d5e5eb;font-size:11px}.stat b{display:block;color:white;font-size:20px;margin-top:5px}.stat small{color:#d5e5eb;font-size:10px}.stat-link{width:100%;text-align:left;color:inherit;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s}.stat-link:hover,.stat-link:focus-visible{background:#ffffff2b;border-color:#b9d7e3;outline:2px solid #b9d7e3;outline-offset:2px}.stat-link:active{transform:translateY(1px)}
 .btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;background:var(--red);color:white}.btn.secondary{background:#f9e9ec;color:#9e2d42}.btn.ghost{background:white;color:var(--navy);border:1px solid var(--line)}.btn.full{width:100%}.btn.sm{padding:8px 11px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #142c3a0b}.nav button{border:0;background:transparent;color:#7b8790;font-size:10px;font-weight:700;padding:4px 0}.nav button .ico{display:block;font-size:21px;margin-bottom:3px}.nav button.active{color:var(--red)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}.balance{padding:12px 0;border-bottom:1px solid var(--line)}.balance:last-child{border:0}.amount{font-weight:850;font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}
@@ -26,8 +26,8 @@ main{max-width:760px;margin:0 auto;padding:18px 14px 24px}.page{display:none}.pa
 </style>
 </head>
 <body>
-<header><div class="headrow"><div><div class="brand">Equador 2027</div><div class="sub">Nossa história pelo mundo • despesas da viagem</div><div class="version">VERSÃO 2.1.1 • 28/12/2026</div></div><div class="net" id="net">● Online</div></div>
-<div class="stats"><div class="stat"><label>Total gasto</label><b id="totalUsd">US$ 0,00</b><small id="countExpenses">0 despesas</small></div><div class="stat"><label>Convertido</label><b id="totalBrl">R$ 0,00</b><small>Valor em reais</small></div><div class="stat"><label>Despesas</label><b id="count">0</b><small>Registradas</small></div><div class="stat"><label>Pessoas com saldo</label><b id="owing">0</b><small>Acertos pendentes</small></div></div>
+<header><div class="headrow"><div><div class="brand">Equador 2027</div><div class="sub">Nossa história pelo mundo • despesas da viagem</div><div class="version">VERSÃO 2.1.2 • 28/12/2026</div></div><div class="net" id="net">● Online</div></div>
+<div class="stats"><div class="stat"><label>Total gasto</label><b id="totalUsd">US$ 0,00</b><small id="countExpenses">0 despesas</small></div><div class="stat"><label>Convertido</label><b id="totalBrl">R$ 0,00</b><small>Valor em reais</small></div><div class="stat"><label>Despesas</label><b id="count">0</b><small>Registradas</small></div><button class="stat stat-link" type="button" onclick="go('receipts')" aria-label="Abrir a aba Receber: pessoas com saldo pendente"><label>Pessoas com saldo</label><b id="owing">0</b><small>Acertos pendentes · Toque para receber →</small></button></div>
 </header>
 <main>
 <section class="page active" id="home">
@@ -76,7 +76,7 @@ main{max-width:760px;margin:0 auto;padding:18px 14px 24px}.page{display:none}.pa
   <button class="btn full" type="submit">Salvar despesa</button>
  </form>
 </section>
-<div class="versionfoot">Equador 2027 • v2.1.1 • Dados salvos neste aparelho</div>
+<div class="versionfoot">Equador 2027 • v2.1.2 • Dados salvos neste aparelho</div>
 </main>
 <nav class="nav"><button class="active" data-page="home" onclick="go('home')"><span class="ico">⌂</span>Início</button><button data-page="expenses" onclick="go('expenses')"><span class="ico">▤</span>Despesas</button><button data-page="receipts" onclick="go('receipts')"><span class="ico">↗</span>Receber</button><button data-page="people" onclick="go('people')"><span class="ico">♙</span>Pessoas</button></nav>
 <div id="toast" class="toast hidden"></div>

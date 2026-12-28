@@ -1,5 +1,5 @@
 'use strict';
-const DB='equador_despesas_2027_v15',DBV=1,STORE='state',APP_VERSION='2.1.1';
+const DB='equador_despesas_2027_v15',DBV=1,STORE='state',APP_VERSION='2.1.2';
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID();
 const DEFAULT=['Osny','Karen','Salah','Maria','Enzo'].map((name,i)=>({id:'p'+(i+1),name,active:true}));
 let db,state={expenses:[],receipts:[],people:DEFAULT,rate:5.5,iofRate:3.5,updatedAt:null},receiptPrefill=null;
