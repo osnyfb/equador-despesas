@@ -1,25 +1,31 @@
-EQUADOR 2027 — VERSÃO 2.0.0
-Interface reconstruída para uso simples em celular.
+EQUADOR 2027 — VERSÃO 3.0.0 (integração inicial com Supabase)
 
-Navegação:
-- Início: totais, saldos individuais e acertos sugeridos.
-- Despesas: histórico detalhado, divisão por pessoa, recebimentos vinculados, editar/excluir.
-- Receber: selecionar pagador, recebedor e uma ou várias despesas; saldo pendente pré-preenchido; permite recebimento parcial.
-- Pessoas: cadastrar, renomear e ativar/desativar participantes; cotação padrão, IOF, backup JSON e CSV.
+IMPORTANTE
+- Mantém o mesmo banco local IndexedDB da versão 2.3.3.
+- A sincronização compartilhada usa uma tabela de snapshot JSON no Supabase.
+- Sem internet, o app continua salvando localmente; a sincronização ocorre quando há conexão.
+- Nesta primeira versão, a sincronização é manual/ao salvar e não faz mesclagem inteligente de alterações simultâneas. Evite editar nos dois aparelhos ao mesmo tempo.
 
-Compatibilidade e dados:
-- Mantém o mesmo banco IndexedDB (equador_despesas_2027_v15), para abrir os dados locais existentes.
-- Na inicialização, normaliza IDs e atualiza referências de despesas/recebimentos sem apagar registros.
-- Exportar um backup JSON antes de atualizar é recomendado.
-- Não limpe os dados do site, não desinstale e não altere o nome do repositório/URL.
-- Service worker com cache próprio da versão 2.0.
+PASSO 1 — SUPABASE
+1. Abra o projeto nossa-historia-pelo-mundo-sp (São Paulo).
+2. Abra SQL Editor > New query.
+3. Abra SUPABASE_MIGRATION_V3.sql deste ZIP, copie todo o conteúdo e cole no editor.
+4. Clique Run. O resultado esperado é Success.
 
-Publicação no GitHub Pages:
-1. Baixe e extraia este ZIP.
-2. No repositório, substitua index.html, app.js, sw.js, manifest.webmanifest e a pasta icons.
-3. Faça Commit changes.
-4. Aguarde GitHub Pages ficar verde.
-5. Abra a URL do app e use Ctrl+Shift+R.
-6. Confira no cabeçalho a identificação VERSÃO 2.0.0.
+PASSO 2 — GITHUB
+Substitua no repositório somente index.html, app.js e sw.js pelos arquivos deste ZIP.
+Mantenha manifest.webmanifest e os ícones atuais. Faça Commit changes e aguarde o GitHub Pages publicar.
 
-Antes de operar, confirme se as despesas antigas aparecem e se o total bate com o backup.
+PASSO 3 — PRIMEIRO ACESSO
+1. Abra https://osnyfb.github.io/equador-despesas/ e atualize com Ctrl+Shift+R.
+2. No cartão Conta e sincronização, entre com os e-mails já cadastrados no Supabase e suas respectivas senhas.
+3. O primeiro aparelho com os dados locais iniciará o snapshot na nuvem.
+4. No aparelho da Karen, entre com a conta dela; os dados da nuvem serão carregados se já houver snapshot.
+
+SEGURANÇA
+- A chave sb_publishable é própria para uso no navegador. Não coloque secret key/service_role no app.
+- A tabela usa RLS e só permite acesso a membros do casal.
+- Não compartilhe senhas por mensagens.
+
+TESTE
+Faça uma despesa de teste, aguarde o status Sincronizado e confira no outro aparelho. Depois teste um recebimento.
