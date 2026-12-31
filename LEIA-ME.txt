@@ -1,4 +1,4 @@
-EQUADOR 2027 — VERSÃO 3.0.3
+EQUADOR 2027 — VERSÃO 3.0.4
 
 Melhorias desta versão:
 - Formulário de despesas responsivo, com duas colunas fluidas em celulares e computadores.
@@ -18,4 +18,4 @@ Arquivos para substituir na raiz do GitHub Pages:
 
 Não execute novamente o SQL no Supabase. Não apague nem altere as tabelas do banco.
 
-Após publicar, confira se o aplicativo mostra v3.0.3 nos dois dispositivos.
+Após publicar, confira se o aplicativo mostra v3.0.4 nos dois dispositivos.
