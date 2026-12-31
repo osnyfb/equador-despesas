@@ -1,5 +1,11 @@
-EQUADOR 2027 — VERSÃO 3.0.2
-Correção inicial da sincronização entre aparelhos.
+EQUADOR 2027 — VERSÃO 3.0.3
+
+Melhorias desta versão:
+- Formulário de despesas responsivo, com duas colunas fluidas em celulares e computadores.
+- Campos, fontes e espaçamentos se ajustam à largura disponível, sem sobreposição.
+- Consulta automática da cotação histórica PTAX do Banco Central para despesas em USD e BRL.
+- A cotação consultada fica registrada na despesa com fonte e data; se a consulta falhar, é possível usar a cotação manual.
+- Cache do aplicativo atualizado para publicar os novos arquivos.
 
 Arquivos para substituir na raiz do GitHub Pages:
 - app.js
@@ -7,9 +13,9 @@ Arquivos para substituir na raiz do GitHub Pages:
 - sw.js
 - manifest.webmanifest
 - og-image.png
+- LEIA-ME.txt
 - pasta icons/ com icon-192.png e icon-512.png
 
-Não execute novamente o SQL no Supabase.
+Não execute novamente o SQL no Supabase. Não apague nem altere as tabelas do banco.
 
-IMPORTANTE:
-Esta versão mescla despesas, recebimentos e participantes por identificador, em vez de substituir o estado local inteiro pelo estado remoto. Ainda não implementa tombstones para exclusões nem resolução transacional de gravações simultâneas no servidor. Faça testes com registros de teste e evite editar/excluir o mesmo registro simultaneamente em aparelhos diferentes.
+Após publicar, confira se o aplicativo mostra v3.0.3 nos dois dispositivos.
