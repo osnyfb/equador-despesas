@@ -1,11 +1,11 @@
 'use strict';
-const DB='equador_despesas_2027_v15',DBV=1,STORE='state',APP_VERSION='3.0.4';
+const DB='equador_despesas_2027_v15',DBV=1,STORE='state',APP_VERSION='3.0.5';
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID();
 const DEFAULT=['Osny','Karen','Salah','Maria','Enzo'].map((name,i)=>({id:'p'+(i+1),name,active:true}));
 let db,state={expenses:[],receipts:[],people:DEFAULT,rate:5.5,iofRate:3.5,updatedAt:null},receiptPrefill=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const same=(a,b)=>String(a)===String(b),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const money=(n,c='BRL')=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:c}).format(Number(n)||0),dateBR=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+const money=(n,c='BRL')=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:c}).format(Number(n)||0),dateBR=s=>{if(!s)return '—';let v=String(s).trim(),m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[3]}/${m[2]}/${m[1]}`;m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})/);if(m)return v.slice(0,10);let d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR')};
 const active=()=>state.people.filter(p=>p.active!==false);
 function canonical(name){return 'person-'+String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g)}
 function resolvePerson(v){let p=state.people.find(x=>same(x.id,v))||state.people.find(x=>same(x.name,v));return p?.id||String(v)}
