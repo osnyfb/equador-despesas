@@ -1,31 +1,15 @@
-EQUADOR 2027 — VERSÃO 3.0.0 (integração inicial com Supabase)
+EQUADOR 2027 — VERSÃO 3.0.2
+Correção inicial da sincronização entre aparelhos.
 
-IMPORTANTE
-- Mantém o mesmo banco local IndexedDB da versão 2.3.3.
-- A sincronização compartilhada usa uma tabela de snapshot JSON no Supabase.
-- Sem internet, o app continua salvando localmente; a sincronização ocorre quando há conexão.
-- Nesta primeira versão, a sincronização é manual/ao salvar e não faz mesclagem inteligente de alterações simultâneas. Evite editar nos dois aparelhos ao mesmo tempo.
+Arquivos para substituir na raiz do GitHub Pages:
+- app.js
+- index.html
+- sw.js
+- manifest.webmanifest
+- og-image.png
+- pasta icons/ com icon-192.png e icon-512.png
 
-PASSO 1 — SUPABASE
-1. Abra o projeto nossa-historia-pelo-mundo-sp (São Paulo).
-2. Abra SQL Editor > New query.
-3. Abra SUPABASE_MIGRATION_V3.sql deste ZIP, copie todo o conteúdo e cole no editor.
-4. Clique Run. O resultado esperado é Success.
+Não execute novamente o SQL no Supabase.
 
-PASSO 2 — GITHUB
-Substitua no repositório somente index.html, app.js e sw.js pelos arquivos deste ZIP.
-Mantenha manifest.webmanifest e os ícones atuais. Faça Commit changes e aguarde o GitHub Pages publicar.
-
-PASSO 3 — PRIMEIRO ACESSO
-1. Abra https://osnyfb.github.io/equador-despesas/ e atualize com Ctrl+Shift+R.
-2. No cartão Conta e sincronização, entre com os e-mails já cadastrados no Supabase e suas respectivas senhas.
-3. O primeiro aparelho com os dados locais iniciará o snapshot na nuvem.
-4. No aparelho da Karen, entre com a conta dela; os dados da nuvem serão carregados se já houver snapshot.
-
-SEGURANÇA
-- A chave sb_publishable é própria para uso no navegador. Não coloque secret key/service_role no app.
-- A tabela usa RLS e só permite acesso a membros do casal.
-- Não compartilhe senhas por mensagens.
-
-TESTE
-Faça uma despesa de teste, aguarde o status Sincronizado e confira no outro aparelho. Depois teste um recebimento.
+IMPORTANTE:
+Esta versão mescla despesas, recebimentos e participantes por identificador, em vez de substituir o estado local inteiro pelo estado remoto. Ainda não implementa tombstones para exclusões nem resolução transacional de gravações simultâneas no servidor. Faça testes com registros de teste e evite editar/excluir o mesmo registro simultaneamente em aparelhos diferentes.
